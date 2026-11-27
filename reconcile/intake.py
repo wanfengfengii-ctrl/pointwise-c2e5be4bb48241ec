@@ -11,6 +11,15 @@ def receive_receipt(db, show_id, receipt):
     show_id = identifier(show_id, 'show_id')
     reported = decode_local_receipt(receipt)
     with write_transaction(db):
+        replayed = find_checked_receipt(db, reported.receipt_id)
+        if (show_id == reported.show_id and replayed is not None
+                and replayed.receipt == reported):
+            coverage = calculate_coverage(db, fetch_show(db, show_id))
+            return {
+                'receipt': replayed.receipt.to_payload(),
+                'missing_positions': list(coverage.missing_positions),
+            }
+
         validate_receipt(db, show_id, reported)
         checked = find_checked_receipt(db, reported.receipt_id)
         if checked is not None:

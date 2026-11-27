@@ -125,7 +125,8 @@ class Loopback:
 
 def counts(path, *tables):
     allowed = {'shows', 'recordings', 'permissions', 'issued_tickets', 'checked_receipts',
-               'show_archives', 'local_shows', 'installations', 'play_log', 'local_receipts'}
+               'show_archives', 'local_shows', 'installations', 'play_log', 'local_receipts',
+               'withdrawal_requests', 'applied_withdrawals'}
     if not set(tables) <= allowed:
         raise ValueError('unknown business table')
     with closing(sqlite3.connect(path)) as db:

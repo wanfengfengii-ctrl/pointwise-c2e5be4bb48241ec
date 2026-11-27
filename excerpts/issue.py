@@ -2,10 +2,12 @@ from excerpts.retrieve import find_issue, get_ticket_at_position, store_issue
 from excerpts.ticket import make_ticket
 from excerpts.windows import resolve_excerpt
 from programme.order import fetch_show
+from programme.withdrawals import fetch_withdrawal_policy
 from recordings.permissions import covers_window
 from recordings.samples import slice_samples
 from service import canonical, conflict, identifier, missing
 from service import write_transaction
+from source_change.policy import intervals_overlap
 
 
 def issue_ticket(db, request_id, show_id, position, recording_id, window, permission_id):
@@ -33,6 +35,11 @@ def issue_ticket(db, request_id, show_id, position, recording_id, window, permis
         if show.sealed:
             raise conflict('show_already_sealed')
         selected = resolve_excerpt(db, recording_id, window)
+        withdrawal = fetch_withdrawal_policy(db, show_id)
+        if (withdrawal is not None
+                and selected.recording.recording_id == withdrawal['recording_id']
+                and intervals_overlap(selected.window, withdrawal['window'])):
+            raise conflict('issue_blocked_by_withdrawal')
         grant = next((item for item in selected.recording.permissions
                       if item.permission_id == permission_id), None)
         if grant is None or not covers_window(grant, selected.window):

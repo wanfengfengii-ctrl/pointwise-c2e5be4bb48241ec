@@ -5,11 +5,13 @@ from tour.install import install_ticket
 from tour.play import play_ticket
 from tour.receipts import get_playback_receipt
 from tour.store import initialize_tour, open_tour_store
+from tour.withdrawals import apply_withdrawal
 
 
 _POST = {
     '/install': (install_ticket, ('show_id', 'ticket')),
     '/play': (play_ticket, ('show_id', 'ticket_id', 'request_id')),
+    '/apply-withdrawal': (apply_withdrawal, ('dispatch',)),
 }
 
 

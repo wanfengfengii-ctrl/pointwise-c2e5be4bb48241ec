@@ -40,12 +40,20 @@ def _body(show_id, position, ticket_id, request_id, recording_id, window, permis
     }
 
 
+def build_receipt_from_source(show_id, position, ticket_id, request_id,
+                              recording_id, window, permission_id, samples):
+    body = _body(show_id, position, ticket_id, request_id,
+                 recording_id, window, permission_id, samples)
+    return LocalReceipt(content_id('receipt', body), show_id, position,
+                        ticket_id, request_id, recording_id, window,
+                        permission_id, tuple(samples))
+
+
 def build_local_receipt(ticket, request_id):
-    body = _body(ticket.show_id, ticket.position, ticket.ticket_id, request_id,
-                 ticket.recording_id, ticket.window, ticket.permission_id, ticket.samples)
-    return LocalReceipt(content_id('receipt', body), ticket.show_id, ticket.position,
-                        ticket.ticket_id, request_id, ticket.recording_id, ticket.window,
-                        ticket.permission_id, ticket.samples)
+    return build_receipt_from_source(
+        ticket.show_id, ticket.position, ticket.ticket_id, request_id,
+        ticket.recording_id, ticket.window, ticket.permission_id, ticket.samples,
+    )
 
 
 def decode_local_receipt(payload):

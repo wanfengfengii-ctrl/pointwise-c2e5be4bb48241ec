@@ -7,6 +7,7 @@ from programme.archive import get_archive_by_close, get_archive_by_show
 from programme.closing import close_show
 from programme.opening import open_show
 from programme.store import initialize_library, open_library_store
+from programme.withdrawals import confirm_withdrawal, request_withdrawal
 from reconcile.intake import receive_receipt
 from recordings.intake import record
 from service import JsonHandler, JsonServer, identifier, invalid, missing, require_fields
@@ -18,6 +19,9 @@ _POST = {
     '/preview': (preview, ('recording_id', 'window')),
     '/issue': (issue_ticket, ('request_id', 'show_id', 'position', 'recording_id',
                              'window', 'permission_id')),
+    '/withdraw': (request_withdrawal, ('show_id', 'request_id', 'recording_id',
+                                      'window', 'replacement')),
+    '/confirm-withdrawal': (confirm_withdrawal, ('show_id', 'withdrawal_id', 'ack')),
     '/receive': (receive_receipt, ('show_id', 'receipt')),
     '/close': (close_show, ('show_id', 'close_id')),
 }
