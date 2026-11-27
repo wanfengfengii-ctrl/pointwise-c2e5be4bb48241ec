@@ -1,0 +1,17 @@
+{
+  "show": {"show_id": "evening", "positions": ["P3", "P1"]},
+  "recordings": [
+    {"recording_id": "A", "samples": [9, 4, 0, 4, 8], "permissions": [
+      {"permission_id": "wide", "window": [0, 5]},
+      {"permission_id": "speech", "window": [1, 4]},
+      {"permission_id": "tail", "window": [4, 5]}
+    ]},
+    {"recording_id": "B", "samples": [-2, 5, 0], "permissions": [
+      {"permission_id": "b", "window": [0, 3]}
+    ]}
+  ],
+  "segments": [
+    {"position": "P3", "recording_id": "A", "window": [1, 4], "permission_id": "speech"},
+    {"position": "P1", "recording_id": "B", "window": [0, 2], "permission_id": "b"}
+  ]
+}
